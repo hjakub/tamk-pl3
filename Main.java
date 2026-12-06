@@ -27,7 +27,13 @@ public class Main {
                 boolean found = linearSearch(items, chosenItem);
                 System.out.println(found ? "Found" : "Not found");
                 System.out.println();
-            } else if (choice.equals("2") || choice.equals("3") || choice.equals("4") || choice.equals("5")) {
+            } else if (choice.equals("2")) {
+                System.out.print("In the list are values 0, ..., 9; which value would you like to search with binary search? ");
+                int chosenItem = Integer.parseInt(sc.nextLine().trim());
+                boolean found = binarySearch(items, chosenItem);
+                System.out.println(found ? "Found" : "Not found");
+                System.out.println();
+            } else if (choice.equals("3") || choice.equals("4") || choice.equals("5")) {
                 System.out.println("Choice " + choice + " not implemented.");
                 System.out.println();
             } else {
@@ -43,6 +49,23 @@ public class Main {
         for (int item : items) {
             if (item == chosenItem) {
                 return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean binarySearch(int[] items, int chosenItem) {
+        int left = 0;
+        int right = items.length - 1;
+
+        while (left <= right) {
+            int center = left + (right - left) / 2;
+            if (items[center] == chosenItem) {
+                return true;
+            } else if (items[center] < chosenItem) {
+                left = center + 1;
+            } else {
+                right = center - 1;
             }
         }
         return false;
