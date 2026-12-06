@@ -1,8 +1,10 @@
+import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
         int[] items = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+        Random rand = new Random();
         Scanner sc = new Scanner(System.in);
 
         while (true) {
@@ -33,7 +35,16 @@ public class Main {
                 boolean found = binarySearch(items, chosenItem);
                 System.out.println(found ? "Found" : "Not found");
                 System.out.println();
-            } else if (choice.equals("3") || choice.equals("4") || choice.equals("5")) {
+            } else if (choice.equals("3")) {
+                int[] numbers = generateRandArray(rand, 10, -100, 100);
+                System.out.println("Data set before insertion sorting:");
+                printArray(numbers);
+                System.out.println();
+                insertionSort(numbers);
+                System.out.println("Data set after insertion sorting:");
+                printArray(numbers);
+                System.out.println();
+            } else if (choice.equals("4") || choice.equals("5")) {
                 System.out.println("Choice " + choice + " not implemented.");
                 System.out.println();
             } else {
@@ -69,5 +80,36 @@ public class Main {
             }
         }
         return false;
+    }
+
+    private static void printArray(int[] numbers) {
+        for (int i = 0; i < numbers.length; i++) {
+            if (i > 0) {
+                System.out.print(" ");
+            }
+            System.out.print(numbers[i]);
+        }
+        System.out.println();
+    }
+
+    private static int[] generateRandArray(Random random, int size, int min, int max) {
+        int[] numbers = new int[size];
+        for (int i = 0; i < size; i++) {
+            numbers[i] = random.nextInt(max - min + 1) + min;
+        }
+        return numbers;
+    }
+
+    private static void insertionSort(int[] numbers) {
+        for (int i = 1; i < numbers.length; i++) {
+            int current = numbers[i];
+            int j = i - 1;
+
+            while (j >= 0 && numbers[j] > current) {
+                numbers[j + 1] = numbers[j];
+                j--;
+            }
+            numbers[j + 1] = current;
+        }
     }
 }
