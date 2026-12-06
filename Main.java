@@ -2,7 +2,8 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        int[] items = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+        Scanner sc = new Scanner(System.in);
 
         while (true) {
             System.out.println("Menu of Searching and Sorting Testbed.");
@@ -17,18 +18,33 @@ public class Main {
             System.out.println();
             System.out.print("Your choice: ");
 
-            String choice = scanner.nextLine().trim();
+            String choice = sc.nextLine().trim();
             if (choice.equalsIgnoreCase("q")) {
                 break;
-            } else if (choice.equals("1") || choice.equals("2") || choice.equals("3") || choice.equals("4") || choice.equals("5")) {
+            } else if (choice.equals("1")) {
+                System.out.print("In the list are values 0, ..., 9; which value would you like to search with linear search? ");
+                int chosenItem = Integer.parseInt(sc.nextLine().trim());
+                boolean found = linearSearch(items, chosenItem);
+                System.out.println(found ? "Found" : "Not found");
+                System.out.println();
+            } else if (choice.equals("2") || choice.equals("3") || choice.equals("4") || choice.equals("5")) {
                 System.out.println("Choice " + choice + " not implemented.");
                 System.out.println();
             } else {
-                System.out.println("Choice is invalid. Choose between 1-5.");
+                System.out.println("Choice is invalid. You must choose between 1-5.");
                 System.out.println();
             }
         }
 
-        scanner.close();
+        sc.close();
+    }
+
+    private static boolean linearSearch(int[] items, int chosenItem) {
+        for (int item : items) {
+            if (item == chosenItem) {
+                return true;
+            }
+        }
+        return false;
     }
 }
