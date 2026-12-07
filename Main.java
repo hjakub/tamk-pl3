@@ -44,7 +44,16 @@ public class Main {
                 System.out.println("Data set after insertion sorting:");
                 printArray(numbers);
                 System.out.println();
-            } else if (choice.equals("4") || choice.equals("5")) {
+            } else if (choice.equals("4")) {
+                int[] numbers = generateRandArray(rand, 10, -100, 100);
+                System.out.println("Data set before quicksort:");
+                printArray(numbers);
+                System.out.println();
+                quickSort(numbers, 0, numbers.length - 1);
+                System.out.println("Data set after quicksort:");
+                printArray(numbers);
+                System.out.println();
+            } else if (choice.equals("5")) {
                 System.out.println("Choice " + choice + " not implemented.");
                 System.out.println();
             } else {
@@ -111,5 +120,36 @@ public class Main {
             }
             numbers[j + 1] = current;
         }
+    }
+
+    private static void quickSort(int[] numbers, int low, int high) {
+        if (low >= high) {
+            return;
+        }
+
+        int pivot = partition(numbers, low, high);
+        quickSort(numbers, low, pivot - 1);
+        quickSort(numbers, pivot + 1, high);
+    }
+
+    private static int partition(int[] numbers, int low, int high) {
+        int pivot = numbers[high];
+        int i = low - 1;
+
+        for (int j = low; j <= high; j++) {
+            if (numbers[j] < pivot) {
+                i++;
+                swap(numbers, i, j);
+            }
+        }
+
+        swap(numbers, i + 1, high);
+        return i + 1;
+    }
+
+    private static void swap(int[] numbers, int i, int j) {
+        int temp = numbers[i];
+        numbers[i] = numbers[j];
+        numbers[j] = temp;
     }
 }
